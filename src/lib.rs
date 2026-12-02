@@ -60,49 +60,85 @@ pub fn run(
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> Result<ExitCode, String> {
-    if args.is_empty() || args.iter().any(|a| a == "-h" || a == "--help") {
+    if args.is_empty() || has_flag(args, "-h", "--help") {
         let _ = write!(out, "{USAGE}");
         return Ok(ExitCode::SUCCESS);
     }
-    if args.iter().any(|a| a == "-V" || a == "--version") {
+    if has_flag(args, "-V", "--version") {
         let _ = writeln!(out, "oxml {}", env!("CARGO_PKG_VERSION"));
         return Ok(ExitCode::SUCCESS);
     }
 
-    let text_only = args.iter().any(|a| a == "-t" || a == "--text");
-    let count_only = args.iter().any(|a| a == "-c" || a == "--count");
     let namespaces = parse_namespace_bindings(args)?;
     let positional = positional_args(args);
+    let command =
+        required(&positional, 0, "no command given; try `oxml --help`")?;
+    dispatch(command, &positional, args, &namespaces, out, err)
+}
 
-    let command = positional
-        .first()
-        .ok_or_else(|| "no command given; try `oxml --help`".to_owned())?;
-
-    match command.as_str() {
-        "query" => {
-            let expr = positional
-                .get(1)
-                .ok_or_else(|| "query needs an XPath expression".to_owned())?;
-            let source = read_input(positional.get(2).map(|s| s.as_str()))?;
-            cmd_query(&source, expr, text_only, count_only, &namespaces, out)
-        }
-        "validate" => {
-            let xsd_path = positional
-                .get(1)
-                .ok_or_else(|| "validate needs a path to an .xsd".to_owned())?;
-            let source = read_input(positional.get(2).map(|s| s.as_str()))?;
-            cmd_validate(&source, xsd_path, out, err)
-        }
-        "stats" => {
-            let source = read_input(positional.get(1).map(|s| s.as_str()))?;
-            cmd_stats(&source, out)
-        }
-        "check" => {
-            let source = read_input(positional.get(1).map(|s| s.as_str()))?;
-            Ok(cmd_check(&source, out, err))
-        }
+/// Run one command, given its name and the arguments after it.
+fn dispatch(
+    command: &str,
+    positional: &[&String],
+    args: &[String],
+    namespaces: &[(String, String)],
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> Result<ExitCode, String> {
+    match command {
+        "query" => query_command(positional, args, namespaces, out),
+        "validate" => validate_command(positional, out, err),
+        "stats" => cmd_stats(&input_at(positional, 1)?, out),
+        "check" => Ok(cmd_check(&input_at(positional, 1)?, out, err)),
         other => Err(format!("unknown command `{other}`; try `oxml --help`")),
     }
+}
+
+/// `oxml query <xpath> [file]`.
+fn query_command(
+    positional: &[&String],
+    args: &[String],
+    namespaces: &[(String, String)],
+    out: &mut dyn Write,
+) -> Result<ExitCode, String> {
+    let expr = required(positional, 1, "query needs an XPath expression")?;
+    let source = input_at(positional, 2)?;
+    let text_only = has_flag(args, "-t", "--text");
+    let count_only = has_flag(args, "-c", "--count");
+    cmd_query(&source, expr, text_only, count_only, namespaces, out)
+}
+
+/// `oxml validate <xsd> [file]`.
+fn validate_command(
+    positional: &[&String],
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+) -> Result<ExitCode, String> {
+    let xsd_path = required(positional, 1, "validate needs a path to an .xsd")?;
+    let source = input_at(positional, 2)?;
+    cmd_validate(&source, xsd_path, out, err)
+}
+
+/// Whether `args` holds either spelling of a flag.
+fn has_flag(args: &[String], short: &str, long: &str) -> bool {
+    args.iter().any(|a| a == short || a == long)
+}
+
+/// The positional argument at `index`, or `missing` as the error.
+fn required<'a>(
+    positional: &[&'a String],
+    index: usize,
+    missing: &str,
+) -> Result<&'a str, String> {
+    positional
+        .get(index)
+        .map(|s| s.as_str())
+        .ok_or_else(|| missing.to_owned())
+}
+
+/// The input named at `index`, or standard input when there is none.
+fn input_at(positional: &[&String], index: usize) -> Result<String, String> {
+    read_input(positional.get(index).map(|s| s.as_str()))
 }
 
 /// Read from a path, or standard input when none is given.
