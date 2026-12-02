@@ -17,7 +17,7 @@ reference for what the commands do.
 | [FAQ.md](FAQ.md) | Questions the README used to answer inline |
 | [POLICIES.md](POLICIES.md) | Toolchain floor and how it is enforced |
 | [TESTING.md](TESTING.md) | How the examples double as the test suite |
-| [adr/](adr/index.md) | Decision records: Markdown linting |
+| [adr/](adr/index.md) | Decision records: Markdown linting, Scorecard publication |
 
 The oxml library's own documentation covers the parser, the tree, XPath
 and the threat model in depth:
