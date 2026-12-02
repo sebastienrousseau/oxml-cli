@@ -34,7 +34,7 @@ the same prefix win.
 **An unbound prefix is an error**, not a silent match on the local
 part:
 
-```
+```console
 $ oxml query -t '//m:item' catalogue.xml
 oxml: bad XPath: unbound namespace prefix `m`; bind it with --ns m=URI
 ```

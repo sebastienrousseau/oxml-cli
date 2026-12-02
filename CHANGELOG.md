@@ -175,11 +175,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.7] - 2026-08-28
 
-### Changed
-
-- Built on oxml 0.0.7 and xmlschema 0.0.7. The suite ships one version
-  number across all six crates.
-
 ### Added
 
 - **A library target.** Every command moved from `src/main.rs` to
@@ -200,6 +195,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An **Examples** job in CI.
 
 ### Changed
+
+- Built on oxml 0.0.7 and xmlschema 0.0.7. The suite ships one version
+  number across all six crates.
 
 - **`stats` reports namespace nodes and a remainder.** Its lines
   stopped at comments while `nodes` counted everything, so on any

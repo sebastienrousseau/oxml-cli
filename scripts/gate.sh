@@ -61,6 +61,8 @@ step "tests"          cargo "+$TOOLCHAIN" test --all-features
 step "rustdoc"        env RUSTDOCFLAGS="-D warnings" cargo "+$TOOLCHAIN" doc --no-deps --all-features
 step "complexity ratchet" python3 scripts/check-complexity.py
 step "README template" python3 scripts/check-readme.py
+# The version the CI action bundles (see the `markdown` job in ci.yml).
+step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
 # CI greps for this rather than trusting that it is still there. A
 # crate that quietly loses the attribute keeps compiling.
 step "forbid unsafe" bash -c '

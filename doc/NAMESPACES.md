@@ -2,7 +2,7 @@
 
 # Namespaces on the command line
 
-```
+```text
 -n, --ns <PREFIX=URI>    Bind a namespace prefix, repeatable
 ```
 
