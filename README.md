@@ -391,6 +391,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md): how the binary is put together
 - [`doc/COMPARISON.md`](doc/COMPARISON.md): against `xmllint`, `xmlstarlet` and `xq`
 - [docs.rs/oxml-cli](https://docs.rs/oxml-cli): the library API
+- [User guide](https://oxmllib.com/cli/): the command-line chapter of
+  the oxml family manual at oxmllib.com
 - [oxml's documentation](https://github.com/sebastienrousseau/oxml/tree/main/doc)
 - [`CHANGELOG.md`](CHANGELOG.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
