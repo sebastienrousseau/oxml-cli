@@ -1,24 +1,26 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
+<p align="center">
+  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-cli logo" width="128" />
+</p>
+
 <h1 align="center">oxml-cli</h1>
 
 <p align="center">
-  Query, validate and inspect XML from a shell — powered by
-  <a href="https://github.com/sebastienrousseau/oxml">oxml</a>, with zero
-  <code>unsafe</code> code.
+  Query, validate and inspect XML from a shell, with exit codes a script can branch on and zero <code>unsafe</code> code.
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/oxml-cli/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-cli/ci.yml?style=for-the-badge&logo=github" alt="Build" /></a>
-  <a href="https://crates.io/crates/oxml-cli"><img src="https://img.shields.io/crates/v/oxml-cli.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Crates.io" /></a>
-  <a href="https://docs.rs/oxml-cli"><img src="https://img.shields.io/badge/docs.rs-oxml--cli-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs.rs" /></a>
-  <a href="https://lib.rs/crates/oxml-cli"><img src="https://img.shields.io/badge/lib.rs-oxml--cli-orange.svg?style=for-the-badge" alt="lib.rs" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-cli/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-cli/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" /></a>
-  <a href="https://www.bestpractices.dev/projects/14311"><img src="https://img.shields.io/cii/level/14311?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-cli/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-cli/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://crates.io/crates/oxml-cli"><img src="https://img.shields.io/crates/v/oxml-cli.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
+  <a href="https://docs.rs/oxml-cli"><img src="https://img.shields.io/badge/docs.rs-oxml--cli-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-cli/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-cli/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-cli/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src=".github/demo.gif" alt="oxml-cli Demo" width="100%" />
+  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-cli/main/.github/demo.gif" alt="oxml printing its version and help, then querying a title and summarising a document read from standard input" width="100%" />
 </p>
 
 ---
@@ -27,43 +29,48 @@
 
 **Getting started**
 
-- [Install](#install) — Cargo, from source
-- [Quick Start](#quick-start) — a query in one line
+- [Install](#install): Cargo, or from source
+- [Requirements](#requirements): toolchain floor, platforms
+- [Quick Start](#quick-start): a query in one line
 
-**The oxml ecosystem**
+**The oxml-cli ecosystem**
 
-- [The oxml ecosystem](#the-oxml-ecosystem) — seven crates, one version
+- [The oxml-cli ecosystem](#the-oxml-cli-ecosystem): oxml, xmlschema, oxml-cli, oxml-wasm, oxml-mcp, oxml-lsp, oxml-json
 
-**Reference**
+**Library reference**
 
-- [Commands](#commands) — `query`, `validate`, `stats`, `check`
-- [Options](#options)
-- [Exit status](#exit-status) — and why it matters in a pipeline
-- [Reading from standard input](#reading-from-standard-input)
-- [Migration](#migration) — from `xmllint`, `xq`, `xmlstarlet`
-- [Why this approach?](#why-this-approach)
-- [Capabilities in 0.0.15](#capabilities-in-0015)
-- [Ecosystem comparison](#ecosystem-comparison)
-- [Benchmarks](#benchmarks)
+- [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`doc/COMPARISON.md`](doc/COMPARISON.md)
+- [Benchmarks](#benchmarks): paired comparisons; methodology in oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md)
+- [Features](#features): commands, options, exit status, standard input
+- [Configuration](#configuration): there is none, and why
+- [Examples](#examples): runnable example index
 
-**Practical**
+**Operational**
 
-- [Examples](#examples) — recipes that do real work
-- [Configuration](#configuration)
-- [When not to use oxml-cli](#when-not-to-use-oxml-cli)
-- [FAQ](#faq)
-- [Development](#development)
-- [Security](#security)
-- [Documentation](#documentation)
-- [Acknowledgements](#acknowledgements)
+- [When not to use oxml-cli](#when-not-to-use-oxml-cli): limitations
+- [Development](#development): make targets, fuzzing, CI
+- [Security](#security): guarantees and compliance
+- [Documentation](#documentation): all reference docs
+- [Stability guarantees](#stability-guarantees): SemVer axis, output stability, minimum toolchain discipline
 - [License](#license)
 
 ---
 
 ## Install
 
+### As a Rust library
+
+```toml
+[dependencies]
+oxml-cli = "0.0.17"
+```
+
+The library exposes `oxml_cli::run`, which the binary, the tests and
+the benchmarks all drive. Most users want the binary:
+
 ```bash
-cargo install oxml-cli --version 0.0.15 --locked
+cargo install oxml-cli --version 0.0.17 --locked
 ```
 
 From source:
@@ -76,8 +83,17 @@ cargo install --path .
 
 The binary is called `oxml`.
 
-There are no C dependencies and no build toolchain requirements. If
-`cargo` works, this installs.
+---
+
+## Requirements
+
+- **Rust 1.89.0 or later.** CI builds on exactly that version on every
+  push; see [`doc/POLICIES.md`](doc/POLICIES.md).
+- **No C dependencies** and no build toolchain beyond Cargo. If `cargo`
+  works, this installs.
+- **Platforms:** CI builds and tests on Linux, macOS and Windows.
+
+---
 
 ## Quick Start
 
@@ -85,14 +101,10 @@ There are no C dependencies and no build toolchain requirements. If
 $ oxml query -t '//title' catalogue.xml
 Dune
 Germinal
-```
 
-```bash
 $ oxml check catalogue.xml
 well-formed (21 nodes)
-```
 
-```bash
 $ oxml stats catalogue.xml
 nodes       21
 elements    7
@@ -102,22 +114,86 @@ comments    1
 max depth   4
 ```
 
-## The oxml ecosystem
+`query` evaluates XPath 1.0, `check` reports well-formedness with a
+line and column, and `stats` summarises what is in a file before you
+write a query against it.
 
-| Crate | What it is |
-|---|---|
-| [`oxml`](https://github.com/sebastienrousseau/oxml) | The library: parser, tree, XPath 1.0 |
-| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | XSD validation |
-| **`oxml-cli`** | **This crate — the command line** |
-| [`oxml-wasm`](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings |
-| [`oxml-mcp`](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server |
-| [`oxml-lsp`](https://github.com/sebastienrousseau/oxml-lsp) | Language Server Protocol server |
-| [`oxml-json`](https://github.com/sebastienrousseau/oxml-json) | JSON support for the language server |
+---
 
-All seven ship one version number, moving in steps of 0.0.1. `oxml-cli
-0.0.15` goes with `oxml 0.0.13`, and no other combination is supported.
+## The oxml-cli ecosystem
 
-## Commands
+All seven crates ship one version number, moving in steps of 0.0.1.
+`oxml-cli` pins its `oxml` and `xmlschema` dependencies to exact
+versions with `=`, and no other combination is supported.
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [`oxml`](https://github.com/sebastienrousseau/oxml) | Parser, tree, XPath 1.0 | Reading XML from Rust |
+| [`xmlschema`](https://github.com/sebastienrousseau/xmlschema) | XSD validation | Checking a document against a schema |
+| **`oxml-cli`** | **The command line** | **Querying and checking XML in a shell or CI** |
+| [`oxml-wasm`](https://github.com/sebastienrousseau/oxml-wasm) | WebAssembly bindings | XML in a browser or JavaScript runtime |
+| [`oxml-mcp`](https://github.com/sebastienrousseau/oxml-mcp) | Model Context Protocol server | Giving an agent XML tools |
+| [`oxml-lsp`](https://github.com/sebastienrousseau/oxml-lsp) | XML analysis and linting | Editor diagnostics |
+| [`oxml-json`](https://github.com/sebastienrousseau/oxml-json) | JSON support for the language server | Protocol messages for `oxml-lsp` |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| Query | XPath 1.0: ten axes, 25 functions, all four value types | Available |
+| Query | Text-only (`-t`) and count-only (`-c`) output | Available |
+| Query | Namespace prefixes bound on the command line (`-n`, `--ns`) | Available |
+| Validation | XSD validation via `xmlschema` | Available |
+| Inspection | Well-formedness with line and column | Available |
+| Inspection | Node counts by kind, and maximum depth | Available |
+| Input | Standard input; UTF-8, UTF-16 and ISO-8859-1 | Available |
+| Scripting | Exit codes that separate "no match" from "usage error" | Available |
+| Output | Formatting or pretty-printing | Not yet |
+| Output | Editing, XInclude, XSLT | Not yet |
+
+---
+
+## Ecosystem comparison
+
+`oxml` is measured against `xmllint`, the tool it is most often used in
+place of, and against `xmlstarlet`, which shows how much a command-line
+XML tool can do.
+
+| Project | XSD validation | Single static binary | Fetches external entities |
+| :--- | :---: | :---: | :---: |
+| **oxml-cli** | Yes | Yes | **Never** |
+| `xmllint` | Yes | No (libxml2) | Configurable |
+| `xmlstarlet` | Yes | No (libxml2) | Configurable |
+
+See [`doc/COMPARISON.md`](doc/COMPARISON.md) for the evidence and complete matrix.
+
+---
+
+## Benchmarks
+
+```bash
+cargo bench --bench commands
+```
+
+Timings are per invocation with process spawn excluded, because spawn
+is the operating system's business and swamps everything else on a
+small document. No absolute throughput figure is published: the same
+benchmark binary measured 14.7 and 123.1 MB/s on one machine on one
+day, at a load average above 30. The benchmark reports paired
+comparisons instead.
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| Argument handling and file I/O over the bare parse | about 9% | 200 KB document, spawn excluded |
+| `--help` | under 1 µs | spawn excluded |
+
+See oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md) for methodology and full results.
+
+---
+
+## Features
 
 ### `query <XPATH> [FILE]`
 
@@ -130,9 +206,8 @@ $ oxml query '//title' catalogue.xml
 ```
 
 By default each match is printed as a summary of the node. `-t` prints
-the text instead, and `-c` prints only how many matched.
-
-Non-node results — numbers, strings, booleans — are printed directly:
+the text instead, and `-c` prints only how many matched. Non-node
+results (numbers, strings, booleans) are printed directly:
 
 ```bash
 $ oxml query 'count(//book)' catalogue.xml
@@ -156,11 +231,9 @@ to standard input.
 
 ### `stats [FILE]`
 
-Summarise the document: node counts by kind, and maximum depth.
-
-Useful for finding out what is actually in a file before writing a
-query against it, and for spotting a document that is deeper or larger
-than you expected.
+Summarise the document: node counts by kind, and maximum depth. Useful
+for finding out what is in a file before writing a query against it,
+and for spotting a document that is deeper or larger than expected.
 
 ### `check [FILE]`
 
@@ -174,7 +247,7 @@ not well-formed at 1:12: at byte 11: input ended unexpectedly
 The position is a line and column, counted in characters, so it points
 where an editor would.
 
-## Options
+### Options
 
 | Option | Effect |
 |---|---|
@@ -185,9 +258,10 @@ where an editor would.
 | `-V`, `--version` | Version |
 
 `-t` and `-c` apply to `query`. Both accept the flag anywhere in the
-argument list.
+argument list. An unbound prefix is an error, not a silent match on the
+local part; see [`doc/NAMESPACES.md`](doc/NAMESPACES.md).
 
-## Exit status
+### Exit status
 
 | Code | Meaning |
 |---|---|
@@ -206,109 +280,33 @@ if oxml query -c '//error' build.xml > /dev/null; then
 fi
 ```
 
-## Reading from standard input
+### Reading from standard input
 
 `FILE` defaults to standard input, so `oxml` composes:
 
 ```bash
 curl -s https://example.com/feed.xml | oxml query -t '//item/title'
-```
-
-```bash
 unzip -p document.docx word/document.xml | oxml query -c '//w:p'
-```
-
-```bash
 find . -name '*.xml' -exec oxml check {} \;
 ```
 
-## Migration
+---
 
-### From `xmllint`
+## Configuration
 
-| `xmllint` | `oxml` |
-|---|---|
-| `xmllint --xpath '//title' f.xml` | `oxml query '//title' f.xml` |
-| `xmllint --noout f.xml` | `oxml check f.xml` |
-| `xmllint --schema s.xsd f.xml` | `oxml validate s.xsd f.xml` |
-| `xmllint --format f.xml` | not available |
-| `xmllint --xinclude` | not available |
+There is none. No config file, no environment variables, no dotfile.
 
-`xmllint` exits 0 when `--xpath` matches nothing and prints an error to
-stderr; `oxml` exits 1, which is usually what a script wants.
+That is a decision rather than an omission: a command whose behaviour
+depends on a file somewhere in your home directory behaves differently
+in CI than on your laptop, and the difference surfaces as a confusing
+failure. Everything `oxml` does is on the command line.
 
-### From `xq` / `xmlstarlet`
+File and stdin reads stop at 8 MiB. Parsing and XPath compilation use
+`Limits::strict()`; each query uses `EvalLimits::default()` to bound
+work, intermediate nodes and strings. Exceeding a budget is an error,
+not a partial result.
 
-| `xmlstarlet` | `oxml` |
-|---|---|
-| `xmlstarlet sel -t -v '//title' f.xml` | `oxml query -t '//title' f.xml` |
-| `xmlstarlet val f.xml` | `oxml check f.xml` |
-| `xmlstarlet val -s s.xsd f.xml` | `oxml validate s.xsd f.xml` |
-| `xmlstarlet ed …` | not available — `oxml` does not write |
-
-`xmlstarlet`'s template language is more capable and considerably
-larger. `oxml query` is one expression and one output mode.
-
-## Why this approach?
-
-**One binary, no dependencies.** `xmllint` means libxml2, which means a
-package manager, a shared library and a CVE stream. `oxml` is a static
-binary produced by `cargo install`.
-
-**Exit codes that mean something.** See [Exit status](#exit-status).
-
-**Memory safety.** The parser underneath forbids `unsafe`, and never
-fetches external entities — so `oxml` cannot be made to read
-`/etc/passwd` by a document that asks it to. For a tool routinely
-pointed at files from elsewhere, that matters more than throughput.
-
-**Predictable output.** One match per line, nothing else on stdout.
-Diagnostics go to stderr. It is meant to be piped.
-
-## Capabilities in 0.0.15
-
-- XPath 1.0 queries: ten axes, 25 functions, all four value types
-- Text-only and count-only output modes
-- XSD validation via `xmlschema`
-- Well-formedness checking with line and column
-- Document statistics by node kind, and maximum depth
-- Standard input, so it composes with pipes
-- Exit codes distinguishing "no match" from "usage error"
-- UTF-8, UTF-16 and ISO-8859-1 input
-- Namespace prefixes bound on the command line with `-n, --ns`
-
-**Not yet:** formatting or pretty-printing, editing, XInclude, XSLT.
-
-## Ecosystem comparison
-
-| | `oxml` | `xmllint` | `xmlstarlet` | `xq` |
-|---|---|---|---|---|
-| XPath 1.0 | Yes | Yes | Yes | Yes |
-| XSD validation | Yes | Yes | Yes | No |
-| Editing | No | No | Yes | No |
-| Formatting | No | Yes | Yes | Yes |
-| XSLT | No | Yes | Yes | No |
-| Single static binary | Yes | No | No | Depends |
-| C dependency | None | libxml2 | libxml2 | Varies |
-| Fetches external entities | **Never** | Configurable | Configurable | Varies |
-
-## Benchmarks
-
-```bash
-cargo bench --bench commands
-```
-
-Per invocation, with process spawn excluded — spawn is the operating
-system's business and swamps everything else on a small document.
-Argument handling and file I/O add roughly 9% over the bare parse on a
-200 KB file; `--help` costs a fraction of a microsecond.
-
-No absolute throughput figure is published, and that is deliberate: the
-same benchmark binary in this suite measured 14.7 and 123.1 MB/s on one
-machine on one day, at a load average above 30. A figure without its
-conditions is not a measurement, so the benchmark reports paired
-comparisons instead. See
-[oxml's BENCHMARKS.md](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md).
+---
 
 ## Examples
 
@@ -322,18 +320,12 @@ document it operates on. They run in CI, so they cannot rot.
 | [`inspect.sh`](examples/inspect.sh) | `stats` and `check`, including a malformed document |
 | [`validate.sh`](examples/validate.sh) | XSD validation, valid and invalid |
 
-## Configuration
+Coming from another tool:
+[`doc/MIGRATION-FROM-XMLLINT.md`](doc/MIGRATION-FROM-XMLLINT.md) maps
+`xmllint` and `xmlstarlet` commands to `oxml`, and
+[`doc/USER-GUIDE.md`](doc/USER-GUIDE.md) collects recipes.
 
-There is none. No config file, no environment variables, no dotfile.
-
-That is a decision rather than an omission: a command whose behaviour
-depends on a file somewhere in your home directory behaves differently
-in CI than on your laptop, and the difference surfaces as a confusing
-failure. Everything `oxml` does is on the command line.
-
-File and stdin reads stop at 8 MiB. Parsing and XPath compilation use
-`Limits::strict()`; each query uses `EvalLimits::default()` to bound work,
-intermediate nodes and strings. Exceeding a budget is an error, not a partial result.
+---
 
 ## When not to use oxml-cli
 
@@ -342,155 +334,83 @@ intermediate nodes and strings. Exceeding a budget is an error, not a partial re
 - **You need XSLT.** `xsltproc`.
 - **You need XPath 2.0 or 3.1.** This is 1.0, so no `matches()`, no
   `for`, no sequences.
-- **The document is larger than memory.** The whole tree is built.
+- **The document is larger than memory.** The whole tree is built, and
+  reads stop at 8 MiB.
 
-## FAQ
-
-### Why is the binary called `oxml` and the crate `oxml-cli`?
-
-Because `oxml` on crates.io is the library. The crate has to be
-`oxml-cli`; the thing you type should be short.
-
-### Why does a query that matches nothing exit 1?
-
-So a shell script can test it. `if oxml query -c '//error' log.xml`
-reads naturally and does the right thing. Exit 2 is reserved for "you
-made a mistake", which is a different situation and needs a different
-response.
-
-### Can it read gzipped XML?
-
-Not directly. Pipe it: `gunzip -c f.xml.gz | oxml query …`.
-
-### How do I query a document with namespaces?
-
-Bind the prefix on the command line:
-
-```bash
-oxml query -n m=urn:example:meta -t '//m:item' catalogue.xml
-```
-
-The binding lives with the *query*, not the document, so the same
-command works against a document that spells the prefix differently —
-only the URI has to match. `-n` is repeatable, and later bindings for
-the same prefix win.
-
-**An unbound prefix is an error**, not a silent match on the local
-part:
-
-```
-$ oxml query -t '//m:item' catalogue.xml
-oxml: bad XPath: unbound namespace prefix `m`; bind it with --ns m=URI
-```
-
-An **unprefixed** name test matches only nodes in no namespace, which
-is what XPath 1.0 specifies. If your document declares a default
-namespace, `//item` matches nothing — bind a prefix to that URI.
-
-`namespace-uri()` still works and needs no binding, which is useful
-when you know the URI and not the prefix:
-
-```bash
-oxml query -t "//*[namespace-uri()='urn:example' and local-name()='item']" f.xml
-```
-
-### Is the output stable enough to parse?
-
-`query -t` and `query -c` are: one result per line, nothing else on
-stdout. `stats` and the default `query` output are human-facing and may
-change.
-
-### Does it fetch anything over the network?
-
-No. There is no network code anywhere in the dependency tree, and
-external entities are never dereferenced — a document containing
-`<!ENTITY xxe SYSTEM "file:///etc/passwd">` cannot make it read that
-file. See
-[oxml's SECURITY-MODEL.md](https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md).
-
-### Why no `--format`?
-
-The core supports serialization, but this CLI does not expose a format
-subcommand. Use the core serializer or the MCP `xml_format` tool when
-formatting is required.
-
-### What happens on a document that is not well-formed?
-
-It is rejected, with a line and column. There is no recovery mode. A
-parser that guesses at what a malformed document meant produces a tree
-that no two tools agree on.
-
-### Can I use it in CI?
-
-That is the intended use.
-
-```yaml
-- run: oxml check config.xml
-- run: oxml validate schema.xsd config.xml
-```
-
-Both exit non-zero on failure, which is all a CI step needs.
-
-### Does it work on Windows?
-
-Yes. CI builds and tests on Linux, macOS and Windows.
+---
 
 ## Development
 
 ```bash
-./scripts/gate.sh
-```
-
-That runs everything CI runs, in the order that fails fastest: format,
-clippy, tests, rustdoc, the `#![forbid(unsafe_code)]` check, the
-examples, the 95% coverage floor and an MSRV build. It pins the
-toolchain rather than trusting `rust-toolchain.toml`, because a
-`RUSTUP_TOOLCHAIN` in the environment silently overrides that file and
-a lint that exists in one release and not another then makes a green
-local run and a red CI one.
-
-The individual steps, if you want them one at a time:
-
-```bash
-cargo test --all-features
-cargo clippy --all-targets --all-features -- -D warnings
-cargo fmt --all --check
+make gate         # everything CI runs, in the order that fails fastest
+make complexity   # per-function complexity against complexity-baseline.tsv
+make test         # cargo test --all-features
+make clippy       # clippy with -D warnings
 cargo bench --bench commands
-OXML="$PWD/target/release/oxml" ./examples/run-all.sh
 ```
 
-CI runs the same set on Linux, macOS and Windows.
+`make gate` runs `scripts/gate.sh`: the workflow contract tests,
+format, clippy, tests, rustdoc, the complexity ratchet, the
+`#![forbid(unsafe_code)]` check, the examples, the 95% coverage floor,
+the published-figures and package checks, and an MSRV build. It pins
+the toolchain rather than trusting `rust-toolchain.toml`, because a
+`RUSTUP_TOOLCHAIN` in the environment silently overrides that file.
+
+Fuzz targets live in [`fuzz/`](fuzz/) and run in CI. CI also runs the
+test suite on Linux, macOS and Windows.
+
+---
 
 ## Security
+
+The parser underneath never dereferences external entities, so XXE is
+foreclosed structurally rather than by a default: a document containing
+`<!ENTITY xxe SYSTEM "file:///etc/passwd">` cannot make `oxml` read
+that file. Entity expansion is bounded. There is no network code in the
+dependency tree. The crate is `#![forbid(unsafe_code)]`.
 
 Scorecard scans use a digest-pinned upstream image. Results are retained
 as CI artifacts and repository posture findings in GitHub code scanning,
 not published to Scorecard's public service. The badge shows workflow
 status, not a security score; a successful scan can still report findings.
+The project holds an
+[OpenSSF Best Practices](https://www.bestpractices.dev/projects/14311)
+badge. The threat model is in
+[`doc/SECURITY-MODEL.md`](doc/SECURITY-MODEL.md) and the argument for
+it in [`doc/ASSURANCE-CASE.md`](doc/ASSURANCE-CASE.md).
 
-The parser underneath never dereferences external entities, so XXE is
-foreclosed structurally rather than by a default. Entity expansion is
-bounded. `#![forbid(unsafe_code)]`.
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
-To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do
-not open a public issue.
+---
 
 ## Documentation
 
-- [doc/](doc/) — the decisions, in longer form
+- [`doc/`](doc/README.md): the decisions, in longer form
+- [`doc/USER-GUIDE.md`](doc/USER-GUIDE.md): recipes
+- [`doc/FAQ.md`](doc/FAQ.md): frequently asked questions
+- [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md): how the binary is put together
+- [`doc/COMPARISON.md`](doc/COMPARISON.md): against `xmllint`, `xmlstarlet` and `xq`
+- [docs.rs/oxml-cli](https://docs.rs/oxml-cli): the library API
 - [oxml's documentation](https://github.com/sebastienrousseau/oxml/tree/main/doc)
-- [CHANGELOG.md](CHANGELOG.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [`CHANGELOG.md`](CHANGELOG.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
-## Acknowledgements
+---
 
-- **[`xmllint`](https://gitlab.gnome.org/GNOME/libxml2)** — the tool
-  this is measured against, and the reason the exit-code behaviour is
-  what it is.
-- **[`xmlstarlet`](https://xmlstar.sourceforge.net/)** — for showing
-  how much a command-line XML tool can do.
-- **[`jq`](https://jqlang.github.io/jq/)** — for the standard a
-  pipeline-friendly query tool is held to.
+## Stability guarantees
+
+- **Versioning.** The family moves in steps of 0.0.1 and every member
+  ships the same version. Before 0.1.0, any release may change the
+  command line; changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
+- **Output.** `query -t` and `query -c` are stable enough to parse: one
+  result per line, nothing else on stdout. `stats` and the default
+  `query` output are human-facing and may change.
+- **Exit codes.** 0, 1 and 2 keep the meanings in
+  [Exit status](#exit-status).
+- **Minimum toolchain.** Rust 1.89.0, enforced in CI on every push. The
+  floor moves with the family and is recorded in the CHANGELOG; see
+  [`doc/POLICIES.md`](doc/POLICIES.md).
+
+---
 
 ## License
 
@@ -500,3 +420,11 @@ Licensed under either of
 - MIT license ([LICENSE-MIT](LICENSE-MIT))
 
 at your option.
+
+`oxml-cli` is measured against
+[`xmllint`](https://gitlab.gnome.org/GNOME/libxml2), the reason the
+exit-code behaviour is what it is; owes the idea of how much a
+command-line XML tool can do to
+[`xmlstarlet`](https://xmlstar.sourceforge.net/); and holds itself to
+the standard [`jq`](https://jqlang.github.io/jq/) set for
+pipeline-friendly query tools.

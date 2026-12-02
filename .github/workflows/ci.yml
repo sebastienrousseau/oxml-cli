@@ -226,6 +226,25 @@ jobs:
         env:
           RUSTDOCFLAGS: "-D warnings"
 
+  readme:
+    name: README follows the template
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      # The template is read from the standards repository, not copied
+      # here, so there is one definition of the layout. Pinned to the
+      # commit of standards v0.0.16; move it on purpose.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+        with:
+          repository: sebastienrousseau/standards
+          ref: 689e95adb6168117274f02ce02c53ace0f22d08c # v0.0.16
+          path: .standards
+          sparse-checkout: README-TEMPLATE.md
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Headings, placeholders and header block match the template
+        run: python3 scripts/check-readme.py .standards/README-TEMPLATE.md
+
   complexity:
     name: Complexity ratchet
     runs-on: ubuntu-latest
