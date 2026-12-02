@@ -1,0 +1,2 @@
+file	function	cyclomatic	cognitive	halstead	sloc
+src/lib.rs	cmd_stats	10	6	33	54

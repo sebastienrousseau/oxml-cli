@@ -2,20 +2,30 @@
 
 # Architecture
 
-A single `main.rs`, deliberately.
+A small library and a thin binary, deliberately.
 
 ## Shape
 
 ```
-src/main.rs
-├── run()            argument parsing and dispatch
-├── read_input()     a path, or standard input
+src/main.rs          the process's arguments and streams, exit status 2
+src/lib.rs
+├── run()            help and version, namespace bindings, dispatch
+├── dispatch()       command name to command
+├── query_command()  `query` arguments, then cmd_query()
+├── validate_command() `validate` arguments, then cmd_validate()
+├── read_input()     a path, or standard input, bounded at 8 MiB
 ├── parse_or_report() parse, or a message with line and column
 ├── cmd_query()      XPath evaluation and output modes
 ├── cmd_validate()   XSD validation via xmlschema
 ├── cmd_stats()      node counts by kind, and depth
 └── cmd_check()      well-formedness
+src/tests.rs         unit tests for the functions above
 ```
+
+Every command lives in the library so that tests and benchmarks drive
+the real command path with their own output streams, without spawning
+a process. `main.rs` only supplies `std::env::args`, stdout and
+stderr.
 
 ## No argument-parsing dependency
 
@@ -25,7 +35,8 @@ arguments. There is no `clap`.
 For four commands and four flags, a dependency that pulls in a derive
 macro and a builder API costs more than it saves — in compile time, in
 binary size, and in the surface a security advisory can land on. The
-whole of `run()` is forty lines and can be read in one sitting.
+whole of argument handling, `run()` through `validate_command()`, is
+under ninety lines and can be read in one sitting.
 
 This would be the wrong call at twenty commands. It is the right one at
 four, and the point to revisit is when subcommand-specific flags start

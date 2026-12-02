@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check clippy test fmt doc demo clean
+.PHONY: all check clippy test fmt doc complexity gate demo clean
 
 all: fmt check clippy test
 
@@ -21,6 +21,12 @@ fmt:
 
 doc:
 	RUSTDOCFLAGS="-D warnings" $(CARGO) doc --no-deps --all-features
+
+complexity: ## Per-function complexity against complexity-baseline.tsv
+	python3 scripts/check-complexity.py
+
+gate: ## Everything CI runs, locally
+	bash scripts/gate.sh
 
 
 demo: ## Generate terminal demo GIF using VHS
