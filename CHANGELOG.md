@@ -5,6 +5,51 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.17] - 2026-12-02
+
+### Changed
+
+- **Family version 0.0.17.** The oxml family re-syncs on one version:
+  this crate moves from 0.0.15 to 0.0.17, skipping 0.0.16, as the
+  maintainer authorised. Package and fuzz harness metadata are aligned at
+  `0.0.17`. The `oxml = "=0.0.13"` and `xmlschema = "=0.0.14"` pins are
+  unchanged in this preparation and move to the family's 0.0.17 once
+  those crates are published.
+- **README follows the portfolio template.** Sections are in the
+  template's order. The FAQ moved to `doc/FAQ.md`, the full comparison
+  to `doc/COMPARISON.md`, the `xmlstarlet` table to
+  `doc/MIGRATION-FROM-XMLLINT.md`, and the toolchain floor to
+  `doc/POLICIES.md`.
+- **Argument handling split into small functions.** `run` was cyclomatic
+  32; it is now 6, with `dispatch`, `query_command`, `validate_command`
+  and three helpers each within the complexity ceilings. Behaviour is
+  unchanged. Unit tests moved from `src/lib.rs` to `src/tests.rs`.
+
+### Added
+
+- **Complexity ratchet in CI.** `scripts/check-complexity.py`, ported from
+  oxml, fails on a function over cyclomatic 10, cognitive 15, Halstead
+  difficulty 30 or 60 lines that is not in `complexity-baseline.tsv`, or
+  one that got worse. `make complexity` runs it.
+- **README check in CI.** `scripts/check-readme.py` compares the
+  README's headings, placeholders and header block with the template,
+  checked out from the standards repository at a pinned commit.
+- **Issue and pull request templates**, and `make gate`.
+
+### Fixed
+
+- **Action pin tests.** The fuzz-licence and Scorecard contract tests
+  compared action pins to one hardcoded SHA, so every Dependabot bump
+  failed CI; they now check for a full 40-character SHA pin.
+- **Stale documentation.** `doc/ARCHITECTURE.md` described a single
+  `main.rs`; the migration guide and doc index said `--ns` did not exist.
+
+### Security
+
+- **CI actions updated**: the CodeQL group, `taiki-e/install-action`
+  2.90.10 and `EmbarkStudios/cargo-deny-action` 2.1.4 (Dependabot #82,
+  #87, #88).
+
 ## [0.0.15] - 2026-11-01
 
 ### Changed
