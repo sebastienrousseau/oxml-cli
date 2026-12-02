@@ -12,9 +12,11 @@ rather than a copy of its headings kept here, and checks three things:
   * the header block is present: the SPDX line, the centered project
     <h1>, and the centered paragraphs around it.
 
-Badges are not compared one by one. This repository shows the
-Scorecard *workflow* status rather than a public score, because its
-scans are not published (see scripts/test-scorecard-policy.py).
+Badges are not compared one by one, except the template's public
+`ossf-scorecard` badge. From 0.0.18 the Scorecard workflow publishes
+its results, so the badge shows a real score;
+`test-scorecard-policy.py` holds the workflow to the rules that
+publishing depends on.
 
 Usage: check-readme.py [TEMPLATE]. CI checks the template out of the
 standards repository at a pinned commit and passes its path; locally
@@ -55,6 +57,9 @@ def problems(readme: str, template: str) -> list[str]:
             out.append("headings are out of the template's order")
     out += [f"unresolved placeholder: {t}" for t in sorted(set(TOKEN.findall(prose(readme))))]
     out += [f"missing header element: {m}" for m in HEADER if m not in readme]
+    badge = f"img.shields.io/ossf-scorecard/github.com/sebastienrousseau/{project}?style=for-the-badge"
+    if badge not in readme:
+        out.append("missing the template's OpenSSF Scorecard badge")
     return out
 
 

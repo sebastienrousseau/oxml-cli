@@ -5,6 +5,36 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.18] - Unreleased
+
+### Added
+
+- **Markdown lint.** markdownlint-cli2 runs in CI (`markdown` job), in
+  `scripts/gate.sh` and as `make markdown`, with the rule exceptions
+  and their reasons in `.markdownlint-cli2.jsonc` (ADR 0001).
+- **Decision records** in `doc/adr/`, starting with the Markdown lint
+  dependency and Scorecard publication.
+
+### Changed
+
+- **Release tags may be signed with the maintainer's Secretive key.**
+  `.github/allowed_signers` lists it beside the original ED25519 key,
+  and the trust test proves an ECDSA signer verifies.
+- **The OpenSSF Scorecard score is published.** The workflow uses
+  `ossf/scorecard-action` pinned by commit SHA in a job that passes the
+  publishing service's checks; the README shows the template's score
+  badge (ADR 0002).
+- **The README links the family manual** at
+  <https://oxmllib.com/cli/>.
+- The `oxml` and `xmlschema` pins stay at the published `=0.0.17`
+  until their 0.0.18 releases are on crates.io.
+
+### Fixed
+
+- Four code fences in `doc/ARCHITECTURE.md`, `doc/FAQ.md` and
+  `doc/NAMESPACES.md` had no language, `doc/TESTING.md` ended with a
+  blank line, and the 0.0.7 changelog entry had two `Changed` headings.
+
 ## [0.0.17] - 2026-12-02
 
 ### Changed
@@ -175,11 +205,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.7] - 2026-08-28
 
-### Changed
-
-- Built on oxml 0.0.7 and xmlschema 0.0.7. The suite ships one version
-  number across all six crates.
-
 ### Added
 
 - **A library target.** Every command moved from `src/main.rs` to
@@ -200,6 +225,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An **Examples** job in CI.
 
 ### Changed
+
+- Built on oxml 0.0.7 and xmlschema 0.0.7. The suite ships one version
+  number across all six crates.
 
 - **`stats` reports namespace nodes and a remainder.** Its lines
   stopped at comments while `nodes` counted everything, so on any

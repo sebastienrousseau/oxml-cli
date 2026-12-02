@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check clippy test fmt doc complexity gate demo clean
+.PHONY: all check clippy test fmt doc complexity markdown gate demo clean
 
 all: fmt check clippy test
 
@@ -24,6 +24,9 @@ doc:
 
 complexity: ## Per-function complexity against complexity-baseline.tsv
 	python3 scripts/check-complexity.py
+
+markdown: ## Markdown lint (markdownlint-cli2, as CI runs it)
+	npx --yes markdownlint-cli2@0.24.2
 
 gate: ## Everything CI runs, locally
 	bash scripts/gate.sh

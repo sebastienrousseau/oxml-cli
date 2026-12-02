@@ -6,7 +6,7 @@ A small library and a thin binary, deliberately.
 
 ## Shape
 
-```
+```text
 src/main.rs          the process's arguments and streams, exit status 2
 src/lib.rs
 ├── run()            help and version, namespace bindings, dispatch
@@ -60,7 +60,7 @@ them, and there is no shell completion.
 The library returns a byte offset rather than a formatted message, and
 this binary turns it into a line and column:
 
-```
+```text
 not well-formed at 1:12: at byte 11: input ended unexpectedly
 ```
 
