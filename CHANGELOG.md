@@ -12,9 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Family version 0.0.17.** The oxml family re-syncs on one version:
   this crate moves from 0.0.15 to 0.0.17, skipping 0.0.16, as the
   maintainer authorised. Package and fuzz harness metadata are aligned at
-  `0.0.17`. The `oxml = "=0.0.13"` and `xmlschema = "=0.0.14"` pins are
-  unchanged in this preparation and move to the family's 0.0.17 once
-  those crates are published.
+  `0.0.17`. The `oxml` and `xmlschema` pins move from `=0.0.13` and
+  `=0.0.14` to the published `=0.0.17`, with both lockfiles regenerated
+  from the registry.
 - **README follows the portfolio template.** Sections are in the
   template's order. The FAQ moved to `doc/FAQ.md`, the full comparison
   to `doc/COMPARISON.md`, the `xmlstarlet` table to
