@@ -77,7 +77,7 @@ checksum = "a6202426e657b6a2d555e58dedcf0d0f116edd6c8046fafaa168ffc1cffb8288"
 
 [[package]]
 name = "oxml-cli"
-version = "0.0.18"
+version = "0.0.19"
 dependencies = [
  "oxml",
  "xmlschema",
@@ -85,7 +85,7 @@ dependencies = [
 
 [[package]]
 name = "oxml-cli-fuzz"
-version = "0.0.18"
+version = "0.0.19"
 dependencies = [
  "libfuzzer-sys",
  "oxml-cli",
