@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "oxml"
-version = "0.0.18"
+version = "0.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6202426e657b6a2d555e58dedcf0d0f116edd6c8046fafaa168ffc1cffb8288"
+checksum = "07dd9ae71b5a23bee7005a3dbf5554e092bb5ac5d638678fa87d04ce6b3d903d"
 
 [[package]]
 name = "oxml-cli"
@@ -18,9 +18,9 @@ dependencies = [
 
 [[package]]
 name = "xmlschema"
-version = "0.0.18"
+version = "0.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7dbb1002711203591011e3125ea12cc54bef86bbde8a1a19f98d81e165d97a8"
+checksum = "51abeea30697e58de8a9e9b3eadd1d8127c4556cfc965766b510af3bfcb0d857"
 dependencies = [
  "oxml",
 ]
