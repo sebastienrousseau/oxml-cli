@@ -44,8 +44,8 @@ name = "oxml"
 path = "src/main.rs"
 
 [dependencies]
-oxml = "=0.0.18"
-xmlschema = "=0.0.18"
+oxml = "=0.0.19"
+xmlschema = "=0.0.19"
 
 [[example]]
 name = "run_a_command"
