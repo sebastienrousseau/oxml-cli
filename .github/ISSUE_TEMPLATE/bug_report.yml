@@ -7,7 +7,7 @@ body:
     attributes:
       label: oxml-cli version
       description: The output of `oxml --version`.
-      placeholder: "oxml 0.0.19"
+      placeholder: "oxml 0.0.20"
     validations:
       required: true
   - type: input
