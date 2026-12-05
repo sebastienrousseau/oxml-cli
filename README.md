@@ -63,14 +63,14 @@
 
 ```toml
 [dependencies]
-oxml-cli = "0.0.19"
+oxml-cli = "0.0.20"
 ```
 
 The library exposes `oxml_cli::run`, which the binary, the tests and
 the benchmarks all drive. Most users want the binary:
 
 ```bash
-cargo install oxml-cli --version 0.0.19 --locked
+cargo install oxml-cli --version 0.0.20 --locked
 ```
 
 From source:
