@@ -29,7 +29,7 @@ MSRV="${OXML_CLI_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-cli-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-cli-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
