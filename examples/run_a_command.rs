@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+// SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Drive the CLI the way `main` does, but in-process.
 //!
 //! `oxml_cli::run` takes its output streams as parameters precisely so

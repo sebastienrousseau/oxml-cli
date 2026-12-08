@@ -277,6 +277,8 @@ jobs:
       # Same checker and pin as oxml.
       - name: No function may get more complex than the baseline
         run: python3 scripts/check-complexity.py
+      - name: SPDX header in every source file, licence texts in LICENSES/
+        run: python3 scripts/check-spdx.py
 
   unsafe:
     name: Forbid unsafe
