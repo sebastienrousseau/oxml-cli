@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Tags signed on the CachyOS workstation verify.**
+  `.github/allowed_signers` lists its ED25519 key
+  (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
+  entry names the GitHub noreply address. Earlier tags still verify.
+
 ## [0.0.20] - Unreleased
 
 ### Added
