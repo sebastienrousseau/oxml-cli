@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 # Shared harness. Every example asserts its output, so the examples are
 # tests: a change in behaviour fails CI rather than quietly making the
 # README wrong.

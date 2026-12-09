@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+// SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Unit tests for the command functions, kept out of `lib.rs` so the
 //! library source stays under the 500-line file ceiling.
 

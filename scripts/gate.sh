@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # Everything CI runs, locally, in the order that fails fastest.
 #
@@ -29,7 +31,7 @@ MSRV="${OXML_CLI_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-cli-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-cli-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
@@ -61,6 +63,8 @@ step "tests"          cargo "+$TOOLCHAIN" test --all-features
 step "fuzz seed replay" bash scripts/fuzz-replay.sh
 step "rustdoc"        env RUSTDOCFLAGS="-D warnings" cargo "+$TOOLCHAIN" doc --no-deps --all-features
 step "complexity ratchet" python3 scripts/check-complexity.py
+# SPDX header in every source file, licence texts in LICENSES/.
+step "SPDX headers"   python3 scripts/check-spdx.py
 step "README template" python3 scripts/check-readme.py
 # The version the CI action bundles (see the `markdown` job in ci.yml).
 step "Markdown lint" npx --yes markdownlint-cli2@0.24.2

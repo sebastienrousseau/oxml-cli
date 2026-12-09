@@ -1,6 +1,6 @@
 [package]
 name = "oxml-cli"
-version = "0.0.20"
+version = "0.0.21"
 edition = "2024"
 rust-version = "1.89.0"
 license = "MIT OR Apache-2.0"
@@ -44,8 +44,8 @@ name = "oxml"
 path = "src/main.rs"
 
 [dependencies]
-oxml = "=0.0.20"
-xmlschema = "=0.0.20"
+oxml = "=0.0.21"
+xmlschema = "=0.0.21"
 
 [[example]]
 name = "run_a_command"
