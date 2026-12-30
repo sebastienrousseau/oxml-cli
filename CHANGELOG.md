@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The command line documents itself.** `oxml --completions bash|zsh|fish`
+  writes a completion script and `oxml --manpage` a manual page. Both
+  come from the one definition the help text is written from.
+- **Releases carry programs.** Static Linux binaries (x86-64 and ARM64),
+  macOS and Windows binaries, Debian packages, and recipes for Homebrew,
+  Arch, Nix and RPM, all under the release's checksums and provenance.
+- `make install` and `make uninstall`, honouring `PREFIX` and `DESTDIR`.
+- CI checks that two builds give the same bytes, that no API break goes
+  unannounced, that the README's install and Quick Start run, that links
+  resolve, and that the development container builds and opens in under a
+  minute. `scripts/gate.sh` runs all but the container.
+- `scripts/dependency-gate.py`: the set of third-party crates, actions,
+  images and tools can only shrink.
+
+### Changed
+
+- **The documentation moved from `doc/` to `docs/`.** A link to a file
+  under `doc/` on GitHub needs the new path.
+- Updated `taiki-e/install-action` 2.91.10 and
+  `github/codeql-action` 4.39.7.
+- The README's images are served from cloudcdn.pro.
+
+### Fixed
+
+- The README and the user guide show what `oxml check` and `oxml stats`
+  print today: namespace nodes are counted, so the sample has 23 nodes,
+  not 21.
+
 ## [0.0.22] - 2026-12-09
 
 ### Changed

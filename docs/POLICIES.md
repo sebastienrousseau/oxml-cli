@@ -24,5 +24,5 @@ a red CI one.
 ## Raising the floor
 
 The floor moves with the family: oxml documents when and why in
-[MSRV and deprecation policy](https://github.com/sebastienrousseau/oxml/blob/main/doc/MSRV-AND-DEPRECATION.md),
+[MSRV and deprecation policy](https://github.com/sebastienrousseau/oxml/blob/main/docs/MSRV-AND-DEPRECATION.md),
 and a raise is recorded in this crate's CHANGELOG.

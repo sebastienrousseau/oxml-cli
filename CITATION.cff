@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use oxml-cli in research, please cite it as below."
+title: "oxml-cli: query, validate and inspect XML from a shell"
+type: software
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: "https://github.com/sebastienrousseau/oxml-cli"
+url: "https://oxmllib.com"
+license: "MIT OR Apache-2.0"

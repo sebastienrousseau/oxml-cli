@@ -55,4 +55,4 @@ dependency, so no libxml2 CVE stream.
   decision.
 
 Full detail, including the entity budget reasoning:
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md>
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/SECURITY-MODEL.md>

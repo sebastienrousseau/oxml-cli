@@ -48,8 +48,9 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --all --check
 ```
 
-64 tests: 30 in the library over argument parsing and each command,
-32 over the binary end to end, and two resource-budget regressions.
+73 tests: 36 in the library over argument parsing, each command and the
+documents written from the command line's definition, 35 over the
+binary end to end, and two resource-budget regressions.
 
 ### Why the commands take their output stream as a parameter
 
@@ -66,7 +67,7 @@ because both went to the same place.
 
 The library underneath carries the heavier verification: the W3C
 conformance suite, fuzzing, Miri and property tests. See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/TESTING.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/TESTING.md>.
 
 ## Fuzzing
 

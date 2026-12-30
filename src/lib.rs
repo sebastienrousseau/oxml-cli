@@ -13,34 +13,11 @@
 use std::io::{Read as _, Write};
 use std::process::ExitCode;
 
-const USAGE: &str = "\
-oxml — query, validate and inspect XML
+mod command_line;
+mod spec;
 
-USAGE:
-    oxml <COMMAND> [OPTIONS] [FILE]
-
-COMMANDS:
-    query <XPATH>     Evaluate an XPath expression
-    validate <XSD>    Validate against an XML Schema
-    stats             Summarise the document
-    check             Report whether the document is well-formed
-
-OPTIONS:
-    -t, --text        Print matched nodes' text rather than a summary
-    -c, --count       Print only the number of matches
-    -n, --ns P=URI    Bind a namespace prefix for `query`, repeatable
-    -h, --help        Show this message
-    -V, --version     Show the version
-
-FILE defaults to standard input, so oxml composes with pipes:
-
-    curl -s https://example.com/feed.xml | oxml query '//item/title' -t
-
-EXIT STATUS:
-    0   success, and for `validate` the document conforms
-    1   the document is invalid, or no nodes matched
-    2   a usage or I/O error
-";
+use command_line::{HELP, Opt, VERSION};
+use spec::{COUNT, NS, SPEC, TEXT};
 
 /// Run the CLI over `args`, writing to `out` and `err`.
 ///
@@ -60,12 +37,17 @@ pub fn run(
     out: &mut dyn Write,
     err: &mut dyn Write,
 ) -> Result<ExitCode, String> {
-    if args.is_empty() || has_flag(args, "-h", "--help") {
-        let _ = write!(out, "{USAGE}");
+    if args.is_empty() || has_flag(args, HELP) {
+        let _ = write!(out, "{}", SPEC.help());
         return Ok(ExitCode::SUCCESS);
     }
-    if has_flag(args, "-V", "--version") {
+    if has_flag(args, VERSION) {
         let _ = writeln!(out, "oxml {}", env!("CARGO_PKG_VERSION"));
+        return Ok(ExitCode::SUCCESS);
+    }
+
+    if let Some(document) = SPEC.document(args) {
+        let _ = write!(out, "{}", document?);
         return Ok(ExitCode::SUCCESS);
     }
 
@@ -103,8 +85,8 @@ fn query_command(
 ) -> Result<ExitCode, String> {
     let expr = required(positional, 1, "query needs an XPath expression")?;
     let source = input_at(positional, 2)?;
-    let text_only = has_flag(args, "-t", "--text");
-    let count_only = has_flag(args, "-c", "--count");
+    let text_only = has_flag(args, TEXT);
+    let count_only = has_flag(args, COUNT);
     cmd_query(&source, expr, text_only, count_only, namespaces, out)
 }
 
@@ -120,8 +102,8 @@ fn validate_command(
 }
 
 /// Whether `args` holds either spelling of a flag.
-fn has_flag(args: &[String], short: &str, long: &str) -> bool {
-    args.iter().any(|a| a == short || a == long)
+fn has_flag(args: &[String], flag: Opt) -> bool {
+    args.iter().any(|a| flag.is(a))
 }
 
 /// The positional argument at `index`, or `missing` as the error.
@@ -198,7 +180,7 @@ fn positional_args(args: &[String]) -> Vec<&String> {
             skip_next = false;
             continue;
         }
-        if arg == "-n" || arg == "--ns" {
+        if NS.is(arg) {
             skip_next = true;
             continue;
         }
@@ -259,7 +241,7 @@ fn parse_namespace_bindings(
             // a caller overrides.
             out.retain(|(p, _)| p != prefix);
             out.push((prefix.to_owned(), uri.to_owned()));
-        } else if arg == "-n" || arg == "--ns" {
+        } else if NS.is(arg) {
             expecting = true;
         }
     }
