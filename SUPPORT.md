@@ -10,7 +10,7 @@
   with the bug template. A minimal input and the oxml-cli version make
   it reproducible.
 - **A question about usage or limits:** read the
-  [user guide](doc/USER-GUIDE.md) and the
+  [user guide](docs/USER-GUIDE.md) and the
   [API documentation](https://docs.rs/oxml-cli) first, then open an
   issue with the feature-request template and say it is a question.
 - **A vulnerability:** never in a public issue. See

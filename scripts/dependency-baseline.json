@@ -1,0 +1,37 @@
+{
+  "actions": [
+    "DavidAnson/markdownlint-cli2-action",
+    "EmbarkStudios/cargo-deny-action",
+    "Swatinem/rust-cache",
+    "actions/attest-build-provenance",
+    "actions/checkout",
+    "actions/download-artifact",
+    "actions/upload-artifact",
+    "dtolnay/rust-toolchain",
+    "github/codeql-action/analyze",
+    "github/codeql-action/init",
+    "github/codeql-action/upload-sarif",
+    "google/clusterfuzzlite/actions/build_fuzzers",
+    "google/clusterfuzzlite/actions/run_fuzzers",
+    "ossf/scorecard-action",
+    "rust-lang/crates-io-auth-action",
+    "taiki-e/install-action"
+  ],
+  "cargo": [
+    "oxml",
+    "xmlschema"
+  ],
+  "images": [
+    "gcr.io/oss-fuzz-base/base-builder-rust",
+    "mcr.microsoft.com/devcontainers/rust"
+  ],
+  "tools": [
+    "cargo-audit",
+    "cargo-cyclonedx",
+    "cargo-fuzz",
+    "cargo-llvm-cov",
+    "cargo-semver-checks",
+    "local",
+    "rust-code-analysis-cli"
+  ]
+}

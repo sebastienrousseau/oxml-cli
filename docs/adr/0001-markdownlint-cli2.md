@@ -9,13 +9,13 @@
 ## Context
 
 The portfolio standard asks for CI docs-linting at L2 (category 8 of
-the compliance matrix). This repository's Markdown (README, `doc/`,
+the compliance matrix). This repository's Markdown (README, `docs/`,
 changelog, release notes, contribution and governance files) was
 checked only for the README's heading order and unresolved template
 variables, so an unlabelled code fence or a repeated heading went
 unnoticed. The first run found four unlabelled fences (in
-`doc/ARCHITECTURE.md`, `doc/FAQ.md` and `doc/NAMESPACES.md`), a stray
-blank line in `doc/TESTING.md` and two `### Changed` headings under
+`docs/ARCHITECTURE.md`, `docs/FAQ.md` and `docs/NAMESPACES.md`), a stray
+blank line in `docs/TESTING.md` and two `### Changed` headings under
 0.0.7 in `CHANGELOG.md`.
 
 ## Options considered

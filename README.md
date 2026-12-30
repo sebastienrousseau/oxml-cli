@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="https://oxmllib.com/assets/logo.svg" alt="oxml-cli logo" width="128" />
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="oxml-cli logo" width="128" />
 </p>
 
 <h1 align="center">oxml-cli</h1>
@@ -16,11 +16,11 @@
   <a href="https://docs.rs/oxml-cli"><img src="https://img.shields.io/badge/docs.rs-oxml--cli-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-cli"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-cli?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-cli/blob/main/doc/POLICIES.md"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/oxml-cli/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-cli/main/.github/demo.gif" alt="oxml printing its version and help, then querying a title and summarising a document read from standard input" width="100%" />
+  <img src="https://cloudcdn.pro/oxml-cli/v1/images/demo-0.0.22.gif" alt="oxml printing its version and help, then querying a title and summarising a document read from standard input" width="100%" />
 </p>
 
 ---
@@ -40,8 +40,8 @@
 **Library reference**
 
 - [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
-- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`doc/COMPARISON.md`](doc/COMPARISON.md)
-- [Benchmarks](#benchmarks): paired comparisons; methodology in oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md)
+- [Ecosystem comparison](#ecosystem-comparison): short matrix; full table at [`docs/COMPARISON.md`](docs/COMPARISON.md)
+- [Benchmarks](#benchmarks): paired comparisons; methodology in oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/docs/BENCHMARKS.md)
 - [Features](#features): commands, options, exit status, standard input
 - [Configuration](#configuration): there is none, and why
 - [Examples](#examples): runnable example index
@@ -83,15 +83,34 @@ cargo install --path .
 
 The binary is called `oxml`.
 
+Each release also carries static Linux binaries, macOS and Windows
+binaries and Debian packages, from 0.0.23 on; see
+[`pkg/`](https://github.com/sebastienrousseau/oxml-cli/tree/main/pkg). From a checkout,
+`make install PREFIX=/usr/local` installs the program with its manual
+page and shell completions.
+
+[Repology](https://repology.org/project/rust:oxml-cli/versions) tracks which
+distributions ship oxml-cli.
+
 ---
 
 ## Requirements
 
 - **Rust 1.89.0 or later.** CI builds on exactly that version on every
-  push; see [`doc/POLICIES.md`](doc/POLICIES.md).
+  push; see [`docs/POLICIES.md`](docs/POLICIES.md).
 - **No C dependencies** and no build toolchain beyond Cargo. If `cargo`
   works, this installs.
 - **Platforms:** CI builds and tests on Linux, macOS and Windows.
+
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
 
 ---
 
@@ -103,14 +122,16 @@ Dune
 Germinal
 
 $ oxml check catalogue.xml
-well-formed (21 nodes)
+well-formed (23 nodes)
 
 $ oxml stats catalogue.xml
-nodes       21
+nodes       23
 elements    7
 attributes  4
 text        8
 comments    1
+namespaces  2
+other       1
 max depth   4
 ```
 
@@ -167,7 +188,7 @@ XML tool can do.
 | `xmllint` | Yes | No (libxml2) | Configurable |
 | `xmlstarlet` | Yes | No (libxml2) | Configurable |
 
-See [`doc/COMPARISON.md`](doc/COMPARISON.md) for the evidence and complete matrix.
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for the evidence and complete matrix.
 
 ---
 
@@ -189,7 +210,7 @@ comparisons instead.
 | Argument handling and file I/O over the bare parse | about 9% | 200 KB document, spawn excluded |
 | `--help` | under 1 µs | spawn excluded |
 
-See oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/doc/BENCHMARKS.md) for methodology and full results.
+See oxml's [`BENCHMARKS.md`](https://github.com/sebastienrousseau/oxml/blob/main/docs/BENCHMARKS.md) for methodology and full results.
 
 ---
 
@@ -256,10 +277,12 @@ where an editor would.
 | `-n`, `--ns P=URI` | Bind a namespace prefix for `query`; repeatable |
 | `-h`, `--help` | Usage |
 | `-V`, `--version` | Version |
+| `--completions SHELL` | A completion script for `bash`, `zsh` or `fish` |
+| `--manpage` | The manual page, `oxml.1` |
 
 `-t` and `-c` apply to `query`. Both accept the flag anywhere in the
 argument list. An unbound prefix is an error, not a silent match on the
-local part; see [`doc/NAMESPACES.md`](doc/NAMESPACES.md).
+local part; see [`docs/NAMESPACES.md`](docs/NAMESPACES.md).
 
 ### Exit status
 
@@ -321,9 +344,9 @@ document it operates on. They run in CI, so they cannot rot.
 | [`validate.sh`](examples/validate.sh) | XSD validation, valid and invalid |
 
 Coming from another tool:
-[`doc/MIGRATION-FROM-XMLLINT.md`](doc/MIGRATION-FROM-XMLLINT.md) maps
+[`docs/MIGRATION-FROM-XMLLINT.md`](docs/MIGRATION-FROM-XMLLINT.md) maps
 `xmllint` and `xmlstarlet` commands to `oxml`, and
-[`doc/USER-GUIDE.md`](doc/USER-GUIDE.md) collects recipes.
+[`docs/USER-GUIDE.md`](docs/USER-GUIDE.md) collects recipes.
 
 ---
 
@@ -376,8 +399,8 @@ findings in GitHub code scanning.
 The project holds an
 [OpenSSF Best Practices](https://www.bestpractices.dev/projects/14311)
 badge. The threat model is in
-[`doc/SECURITY-MODEL.md`](doc/SECURITY-MODEL.md) and the argument for
-it in [`doc/ASSURANCE-CASE.md`](doc/ASSURANCE-CASE.md).
+[`docs/SECURITY-MODEL.md`](docs/SECURITY-MODEL.md) and the argument for
+it in [`docs/ASSURANCE-CASE.md`](docs/ASSURANCE-CASE.md).
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -385,16 +408,19 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
-- [`doc/`](doc/README.md): the decisions, in longer form
-- [`doc/USER-GUIDE.md`](doc/USER-GUIDE.md): recipes
-- [`doc/FAQ.md`](doc/FAQ.md): frequently asked questions
-- [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md): how the binary is put together
-- [`doc/COMPARISON.md`](doc/COMPARISON.md): against `xmllint`, `xmlstarlet` and `xq`
+- [`docs/`](docs/README.md): the decisions, in longer form
+- [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md): recipes
+- [`docs/FAQ.md`](docs/FAQ.md): frequently asked questions
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the binary is put together
+- [`docs/COMPARISON.md`](docs/COMPARISON.md): against `xmllint`, `xmlstarlet` and `xq`
 - [docs.rs/oxml-cli](https://docs.rs/oxml-cli): the library API
 - [User guide](https://oxmllib.com/cli/): the command-line chapter of
   the oxml family manual at oxmllib.com
-- [oxml's documentation](https://github.com/sebastienrousseau/oxml/tree/main/doc)
+- [oxml's documentation](https://github.com/sebastienrousseau/oxml/tree/main/docs)
 - [`CHANGELOG.md`](CHANGELOG.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- [Dependencies](https://github.com/sebastienrousseau/oxml-cli/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/oxml-cli/blob/main/docs/MIGRATION-FROM-XMLLINT.md)
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
 
 ---
 
@@ -410,7 +436,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
   [Exit status](#exit-status).
 - **Minimum toolchain.** Rust 1.89.0, enforced in CI on every push. The
   floor moves with the family and is recorded in the CHANGELOG; see
-  [`doc/POLICIES.md`](doc/POLICIES.md).
+  [`docs/POLICIES.md`](docs/POLICIES.md).
 
 ---
 

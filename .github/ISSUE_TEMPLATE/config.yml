@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/sebastienrousseau/oxml-cli/security/advisories/new
     about: Report privately. Please do not open a public issue for a vulnerability.
   - name: Usage question
-    url: https://github.com/sebastienrousseau/oxml-cli/blob/main/doc/USER-GUIDE.md
-    about: Recipes for common tasks, and the FAQ in doc/FAQ.md.
+    url: https://github.com/sebastienrousseau/oxml-cli/blob/main/docs/USER-GUIDE.md
+    about: Recipes for common tasks, and the FAQ in docs/FAQ.md.

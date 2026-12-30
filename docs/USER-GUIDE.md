@@ -10,11 +10,13 @@ Before writing a query, find out the shape:
 
 ```bash
 $ oxml stats feed.xml
-nodes       21
+nodes       23
 elements    7
 attributes  4
 text        8
 comments    1
+namespaces  2
+other       1
 max depth   4
 ```
 

@@ -62,7 +62,7 @@ No. There is no network code anywhere in the dependency tree, and
 external entities are never dereferenced — a document containing
 `<!ENTITY xxe SYSTEM "file:///etc/passwd">` cannot make it read that
 file. See
-[oxml's SECURITY-MODEL.md](https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md).
+[oxml's SECURITY-MODEL.md](https://github.com/sebastienrousseau/oxml/blob/main/docs/SECURITY-MODEL.md).
 
 ## Why no `--format`?
 

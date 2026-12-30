@@ -48,7 +48,7 @@ in either direction fails the build.
 ## The evidence
 
 - `#![forbid(unsafe_code)]`, checked by a CI job.
-- 64 tests: 30 in the library over argument handling and each command, 32 driving the compiled binary end to end, and two resource-budget regressions.
+- 73 tests: 36 in the library over argument handling, each command and the generated documents, 35 driving the compiled binary end to end, and two resource-budget regressions.
 - Line coverage gated at a 95% floor.
 - Example scripts assert their exact output and exit codes, and run in CI.
 

@@ -2,7 +2,7 @@
 
 # Documentation
 
-`doc/` documents the decisions. The [README](../README.md) is the
+`docs/` documents the decisions. The [README](../README.md) is the
 reference for what the commands do.
 
 | File | Subject |
@@ -18,6 +18,7 @@ reference for what the commands do.
 | [POLICIES.md](POLICIES.md) | Toolchain floor and how it is enforced |
 | [TESTING.md](TESTING.md) | How the examples double as the test suite |
 | [adr/](adr/index.md) | Decision records: Markdown linting, Scorecard publication |
+| [DEPENDENCIES.md](DEPENDENCIES.md) | What each dependency is for, and the baseline |
 
 The oxml library's own documentation covers the parser, the tree, XPath
 and the threat model in depth:
